@@ -1,0 +1,28 @@
+:host {
+  display: block;
+}
+
+.storefront-shell {
+  min-height: 100vh;
+  background: linear-gradient(180deg, rgba(37, 99, 235, 0.03), transparent 18%);
+}
+
+.navbar {
+  padding-block: 0.9rem;
+}
+
+.navbar-brand {
+  letter-spacing: 0.02em;
+}
+
+.navbar .nav-link {
+  color: #334155;
+  border-radius: 999px;
+  padding-inline: 0.95rem;
+}
+
+.navbar .nav-link.active,
+.navbar .nav-link:hover {
+  color: var(--bs-primary);
+  background: rgba(37, 99, 235, 0.08);
+}

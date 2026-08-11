@@ -1,0 +1,98 @@
+<div class="row g-4">
+  <div class="col-lg-7">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body p-4">
+        <h1 class="h3 mb-4">Checkout</h1>
+        <form [formGroup]="form" (ngSubmit)="submit()">
+          <div class="row g-3 mb-4">
+            <div class="col-12">
+              <label class="form-label" for="street">Street</label>
+              <input id="street" formControlName="street" class="form-control" />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="city">City</label>
+              <input id="city" formControlName="city" class="form-control" />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="state">State</label>
+              <input id="state" formControlName="state" class="form-control" />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="zipCode">ZIP code</label>
+              <input id="zipCode" formControlName="zipCode" class="form-control" />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="countryCode">Country code</label>
+              <input id="countryCode" formControlName="countryCode" class="form-control" />
+            </div>
+          </div>
+
+          <div class="row g-3 mb-4">
+            <div class="col-md-6">
+              <label class="form-label" for="shippingServiceCode">Shipping service</label>
+              <select id="shippingServiceCode" class="form-select" formControlName="shippingServiceCode">
+                <option value="standard">Standard</option>
+                <option value="express">Express</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="paymentProvider">Payment provider</label>
+              <select id="paymentProvider" class="form-select" formControlName="paymentProvider">
+                <option value="stripe">Stripe</option>
+                <option value="paypal">PayPal</option>
+                <option value="paymob">Paymob</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="d-flex gap-2">
+            <button class="btn btn-outline-secondary" type="button" (click)="fetchRates()" [disabled]="loadingRates()">
+              <span *ngIf="!loadingRates()">Get rates</span>
+              <span *ngIf="loadingRates()"><span class="spinner-border spinner-border-sm me-2"></span>Loading…</span>
+            </button>
+            <button class="btn btn-primary" type="submit" [disabled]="isSubmitting()">
+              <span *ngIf="!isSubmitting()">Place order</span>
+              <span *ngIf="isSubmitting()"><span class="spinner-border spinner-border-sm me-2"></span>Placing order…</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body p-4">
+        <h2 class="h5">Shipping options</h2>
+        <div *ngIf="rates().length; else noRates" class="list-group">
+          <button *ngFor="let rate of rates()" type="button" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" (click)="selectedRate.set(rate)">
+            <span>
+              <strong>{{ rate.name }}</strong>
+              <div class="text-muted small">{{ rate.serviceCode }}</div>
+            </span>
+            <span>{{ rate.price | money }}</span>
+          </button>
+        </div>
+        <ng-template #noRates>
+          <div class="alert alert-light">Choose an address and fetch available rates before checkout.</div>
+        </ng-template>
+
+        <hr class="my-4" />
+
+        <h2 class="h5">Order summary</h2>
+        <div class="d-flex justify-content-between py-2">
+          <span>Subtotal</span>
+          <span>{{ cart()?.subtotal | money }}</span>
+        </div>
+        <div class="d-flex justify-content-between py-2">
+          <span>Selected shipping</span>
+          <span>{{ selectedRate()?.price | money }}</span>
+        </div>
+        <div class="d-flex justify-content-between fw-semibold mt-3">
+          <span>Total</span>
+          <span>{{ cart()?.total | money }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

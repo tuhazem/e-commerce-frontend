@@ -1,0 +1,38 @@
+<div class="card border-0 shadow-sm">
+  <div class="card-body p-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <div>
+        <h1 class="h3 mb-1">Promotions</h1>
+        <p class="text-muted mb-0">Create and manage discounts from the documented admin promotions endpoint.</p>
+      </div>
+      <button class="btn btn-primary btn-sm" type="button">New promotion</button>
+    </div>
+
+    <div *ngIf="loading()" class="text-center py-5">
+      <div class="spinner-border text-primary"></div>
+    </div>
+
+    <div *ngIf="!loading() && promotions().length; else emptyState" class="table-responsive">
+      <table class="table align-middle">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Code</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let promotion of promotions()">
+            <td>{{ promotion['name'] || '—' }}</td>
+            <td>{{ promotion['code'] || '—' }}</td>
+            <td><span class="badge bg-success-subtle text-success">{{ promotion['isActive'] ? 'Active' : 'Inactive' }}</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <ng-template #emptyState>
+      <div class="alert alert-light">No admin promotions were returned by the backend.</div>
+    </ng-template>
+  </div>
+</div>

@@ -1,0 +1,40 @@
+<div class="card border-0 shadow-sm">
+  <div class="card-body p-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <div>
+        <h1 class="h3 mb-1">Customers</h1>
+        <p class="text-muted mb-0">Inspect customer accounts and support operations.</p>
+      </div>
+      <button class="btn btn-outline-secondary btn-sm" type="button">Export</button>
+    </div>
+
+    <div *ngIf="loading()" class="text-center py-5">
+      <div class="spinner-border text-primary"></div>
+    </div>
+
+    <div *ngIf="!loading() && customers().length; else emptyState" class="table-responsive">
+      <table class="table align-middle">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let customer of customers()">
+            <td>{{ customer['fullName'] || customer['id'] }}</td>
+            <td>{{ customer['email'] || '—' }}</td>
+            <td><span class="badge bg-success-subtle text-success">{{ customer['status'] || 'Active' }}</span></td>
+            <td><button class="btn btn-outline-secondary btn-sm" type="button">Review</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <ng-template #emptyState>
+      <div class="alert alert-light">No admin customers were returned by the backend.</div>
+    </ng-template>
+  </div>
+</div>

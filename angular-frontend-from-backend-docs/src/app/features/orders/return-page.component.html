@@ -1,0 +1,25 @@
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body p-4">
+        <h1 class="h3 mb-3">Submit a return</h1>
+        <p class="text-muted">Create a return request through the documented /api/v1/returns endpoint.</p>
+
+        <form [formGroup]="form" (ngSubmit)="submit()">
+          <div class="mb-3">
+            <label class="form-label" for="orderId">Order ID</label>
+            <input id="orderId" class="form-control" formControlName="orderId" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="reason">Reason</label>
+            <textarea id="reason" class="form-control" rows="4" formControlName="reason"></textarea>
+          </div>
+          <button class="btn btn-primary" type="submit" [disabled]="loading()">
+            <span *ngIf="!loading()">Submit return</span>
+            <span *ngIf="loading()"><span class="spinner-border spinner-border-sm me-2"></span>Submitting…</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

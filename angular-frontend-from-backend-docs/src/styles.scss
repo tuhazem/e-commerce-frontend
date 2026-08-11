@@ -1,0 +1,87 @@
+@import 'bootstrap/scss/bootstrap';
+@import 'bootstrap-icons/font/bootstrap-icons';
+
+:root {
+  --bs-primary: #2563eb;
+  --bs-secondary: #1e40af;
+  --app-bg: #f4f7fb;
+  --app-surface: rgba(255, 255, 255, 0.95);
+  --app-border: rgba(15, 23, 42, 0.08);
+  --app-text: #0f172a;
+  --app-muted: #64748b;
+}
+
+body {
+  font-family: Inter, 'Segoe UI', sans-serif;
+  background: linear-gradient(180deg, #f8fbff 0%, var(--app-bg) 100%);
+  color: var(--app-text);
+}
+
+a {
+  text-decoration: none;
+}
+
+.card {
+  border-radius: 1.25rem;
+  border: 1px solid var(--app-border);
+  box-shadow: 0 12px 34px rgba(15, 23, 42, 0.06);
+}
+
+.btn {
+  border-radius: 999px;
+  padding-inline: 1rem;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--bs-primary), #3b82f6);
+  border: 0;
+}
+
+.form-control,
+.form-select {
+  border-radius: 0.9rem;
+  border-color: var(--app-border);
+  background-color: rgba(255, 255, 255, 0.92);
+}
+
+.form-control:focus,
+.form-select:focus {
+  box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.14);
+  border-color: rgba(37, 99, 235, 0.25);
+}
+
+.form-control,
+.form-select,
+.btn,
+.card,
+.table {
+  transition: all 0.2s ease;
+}
+
+.surface-card {
+  background: var(--app-surface);
+  backdrop-filter: blur(8px);
+}
+
+.hero-card {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.13), rgba(30, 64, 175, 0.06));
+  border: 1px solid rgba(37, 99, 235, 0.12);
+}
+
+.metric-card {
+  border: 1px solid var(--app-border);
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border-radius: 999px;
+  padding: 0.35rem 0.7rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: rgba(37, 99, 235, 0.1);
+  color: var(--bs-primary);
+}

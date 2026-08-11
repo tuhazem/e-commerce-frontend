@@ -1,0 +1,40 @@
+<div class="card border-0 shadow-sm">
+  <div class="card-body p-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <div>
+        <h1 class="h3 mb-1">Products</h1>
+        <p class="text-muted mb-0">Create, edit, activate, and deactivate catalog products.</p>
+      </div>
+      <button class="btn btn-primary btn-sm" type="button">Add product</button>
+    </div>
+
+    <div *ngIf="loading()" class="text-center py-5">
+      <div class="spinner-border text-primary"></div>
+    </div>
+
+    <div *ngIf="!loading() && products().length; else emptyState" class="table-responsive">
+      <table class="table align-middle">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Status</th>
+            <th>SKU</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let product of products()">
+            <td>{{ product['name'] || product['id'] }}</td>
+            <td><span class="badge bg-success-subtle text-success">{{ product['isActive'] ? 'Active' : 'Inactive' }}</span></td>
+            <td>{{ product['sku'] || '—' }}</td>
+            <td><button class="btn btn-outline-secondary btn-sm" type="button">Edit</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <ng-template #emptyState>
+      <div class="alert alert-light">No admin products were returned by the backend.</div>
+    </ng-template>
+  </div>
+</div>

@@ -1,0 +1,83 @@
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body p-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <div>
+            <h1 class="h3 mb-1">Shopping cart</h1>
+            <p class="text-muted mb-0">Review items before checkout.</p>
+          </div>
+          <div class="badge bg-primary-subtle text-primary">{{ itemCount() }} items</div>
+        </div>
+
+        <div *ngIf="loading()" class="text-center py-5">
+          <div class="spinner-border text-primary"></div>
+          <p class="text-muted mt-3">Loading your cart…</p>
+        </div>
+
+        <div *ngIf="!loading() && cart(); else emptyState">
+          <div *ngIf="cart()?.items?.length; else emptyState" class="table-responsive">
+            <table class="table align-middle">
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th>Qty</th>
+                  <th>Price</th>
+                  <th>Total</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let item of cart()?.items ?? []">
+                  <td>
+                    <div class="fw-semibold">{{ item.productName }}</div>
+                    <div class="text-muted small">{{ item.sku }}</div>
+                  </td>
+                  <td>
+                    <input class="form-control form-control-sm w-auto" type="number" [value]="item.quantity" (change)="updateQuantity(item.variantId, +$any($event.target).value)" min="1" />
+                  </td>
+                  <td>{{ item.unitPrice | money }}</td>
+                  <td>{{ item.lineTotal | money }}</td>
+                  <td>
+                    <button class="btn btn-outline-danger btn-sm" type="button" (click)="removeItem(item.variantId)">Remove</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <ng-template #emptyState>
+          <div class="text-center py-5">
+            <i class="bi bi-bag display-6 text-muted"></i>
+            <h2 class="h5 mt-3">Your cart is empty</h2>
+            <p class="text-muted">Add products to continue to checkout.</p>
+            <a class="btn btn-primary" routerLink="/">Browse catalog</a>
+          </div>
+        </ng-template>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body p-4">
+        <h2 class="h5">Order summary</h2>
+        <div class="d-flex justify-content-between py-2">
+          <span>Subtotal</span>
+          <span>{{ cart()?.subtotal | money }}</span>
+        </div>
+        <div class="d-flex justify-content-between py-2">
+          <span>Discount</span>
+          <span>{{ cart()?.discountCode ? cart()?.discountCode : '—' }}</span>
+        </div>
+        <hr />
+        <div class="d-flex justify-content-between fw-semibold">
+          <span>Total</span>
+          <span>{{ cart()?.total | money }}</span>
+        </div>
+        <a class="btn btn-primary w-100 mt-4" routerLink="/checkout">Proceed to checkout</a>
+      </div>
+    </div>
+  </div>
+</div>

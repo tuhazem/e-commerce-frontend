@@ -1,0 +1,55 @@
+<div class="min-vh-100 storefront-shell">
+  <nav class="navbar navbar-expand-lg sticky-top border-bottom bg-white/95 shadow-sm backdrop-blur">
+    <div class="container">
+      <a class="navbar-brand fw-bold d-flex align-items-center gap-2" routerLink="/">
+        <span class="rounded-circle p-2 d-inline-flex align-items-center justify-content-center" [style.background-color]="theme().branding.primaryColor" style="color: white; width: 2.5rem; height: 2.5rem;">
+          <i class="bi bi-bag"></i>
+        </span>
+        <span>{{ theme().branding.primaryColor === '#2563EB' ? 'ACME Store' : 'Vendor Store' }}</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#storefrontNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="storefrontNav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link fw-semibold" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Catalog</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link fw-semibold" routerLink="/cart" routerLinkActive="active">Cart</a>
+          </li>
+          <li class="nav-item" *ngIf="isAdmin()">
+            <a class="nav-link fw-semibold" routerLink="/admin/dashboard" routerLinkActive="active">Admin</a>
+          </li>
+        </ul>
+        <div class="d-flex align-items-center gap-2 flex-wrap">
+          <a class="btn btn-outline-secondary btn-sm" routerLink="/track">Track order</a>
+          <a class="btn btn-outline-primary position-relative btn-sm" routerLink="/cart">
+            <i class="bi bi-cart3"></i>
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" *ngIf="itemCount() > 0">{{ itemCount() }}</span>
+          </a>
+          <ng-container *ngIf="!isAuthenticated(); else accountMenu">
+            <a class="btn btn-primary btn-sm" routerLink="/auth/login">Sign in</a>
+          </ng-container>
+          <ng-template #accountMenu>
+            <div class="dropdown">
+              <button class="btn btn-outline-secondary btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                {{ user()?.fullName || 'Account' }}
+              </button>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" routerLink="/account">Account</a></li>
+                <li><a class="dropdown-item" routerLink="/orders">Orders</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><button class="dropdown-item" type="button" (click)="logout()">Logout</button></li>
+              </ul>
+            </div>
+          </ng-template>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-4 py-lg-5">
+    <router-outlet></router-outlet>
+  </main>
+</div>

@@ -1,0 +1,44 @@
+<div class="card border-0 shadow-sm">
+  <div class="card-body p-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <div>
+        <h1 class="h3 mb-1">My orders</h1>
+        <p class="text-muted mb-0">Track recent orders and view details.</p>
+      </div>
+      <a class="btn btn-outline-secondary btn-sm" routerLink="/track">Track shipment</a>
+    </div>
+
+    <div *ngIf="loading()" class="text-center py-5">
+      <div class="spinner-border text-primary"></div>
+      <p class="text-muted mt-3">Loading orders…</p>
+    </div>
+
+    <div *ngIf="!loading() && orders().length; else emptyState" class="table-responsive">
+      <table class="table align-middle">
+        <thead>
+          <tr>
+            <th>Order</th>
+            <th>Status</th>
+            <th>Total</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let order of orders()">
+            <td>
+              <div class="fw-semibold">{{ order.orderNumber }}</div>
+              <div class="text-muted small">{{ order.createdAt || 'Created recently' }}</div>
+            </td>
+            <td><span class="badge bg-success-subtle text-success">{{ order.status }}</span></td>
+            <td>{{ order.total | money }}</td>
+            <td><a class="btn btn-outline-primary btn-sm" [routerLink]="['/orders', order.id]">View</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <ng-template #emptyState>
+      <div class="alert alert-light">No orders were returned by the backend.</div>
+    </ng-template>
+  </div>
+</div>

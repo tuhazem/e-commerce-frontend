@@ -1,0 +1,46 @@
+<div class="row justify-content-center">
+  <div class="col-lg-6">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body p-4 p-lg-5">
+        <div class="d-flex align-items-center gap-2 mb-4">
+          <span class="rounded-circle p-2 text-white" style="background-color: var(--bs-primary);">
+            <i class="bi bi-person-plus"></i>
+          </span>
+          <div>
+            <h1 class="h4 mb-0">Create an account</h1>
+            <p class="text-muted mb-0">Secure your orders and track returns with ease.</p>
+          </div>
+        </div>
+
+        <form [formGroup]="form" (ngSubmit)="submit()">
+          <div class="mb-3">
+            <label class="form-label" for="fullName">Full name</label>
+            <input id="fullName" formControlName="fullName" type="text" class="form-control" />
+            <div class="invalid-feedback d-block" *ngIf="form.controls['fullName'].touched && form.controls['fullName'].hasError('required')">Full name is required.</div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="email">Email</label>
+            <input id="email" formControlName="email" type="email" class="form-control" />
+            <div class="invalid-feedback d-block" *ngIf="form.controls['email'].touched && form.controls['email'].hasError('required')">Email is required.</div>
+            <div class="invalid-feedback d-block" *ngIf="form.controls['email'].touched && form.controls['email'].hasError('email')">Please enter a valid email.</div>
+          </div>
+          <div class="mb-4">
+            <label class="form-label" for="password">Password</label>
+            <input id="password" formControlName="password" type="password" class="form-control" />
+            <div class="invalid-feedback d-block" *ngIf="form.controls['password'].touched && form.controls['password'].hasError('required')">Password is required.</div>
+            <div class="invalid-feedback d-block" *ngIf="form.controls['password'].touched && form.controls['password'].hasError('minlength')">Use at least 8 characters.</div>
+          </div>
+
+          <button class="btn btn-primary w-100" type="submit" [disabled]="isSubmitting">
+            <span *ngIf="!isSubmitting">Create account</span>
+            <span *ngIf="isSubmitting"><span class="spinner-border spinner-border-sm me-2"></span>Creating account…</span>
+          </button>
+        </form>
+
+        <div class="mt-4 text-center">
+          <a routerLink="/auth/login" class="text-decoration-none">Already have an account?</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

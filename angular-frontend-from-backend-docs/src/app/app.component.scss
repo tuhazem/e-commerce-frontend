@@ -1,0 +1,65 @@
+:host {
+  display: block;
+}
+
+.app-shell {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at top left, rgba(37, 99, 235, 0.24), transparent 24%),
+    linear-gradient(135deg, rgba(248, 250, 252, 0.96), rgba(241, 245, 249, 0.95));
+}
+
+.app-background {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.bg-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.45;
+  animation: drift 14s ease-in-out infinite alternate;
+}
+
+.orb-one {
+  inset: -8rem auto auto 68%;
+  width: 24rem;
+  height: 24rem;
+  background: rgba(37, 99, 235, 0.35);
+}
+
+.orb-two {
+  inset: auto auto -10rem  -4rem;
+  width: 22rem;
+  height: 22rem;
+  background: rgba(129, 140, 248, 0.3);
+  animation-delay: -3s;
+}
+
+.orb-three {
+  inset: 20% auto auto 40%;
+  width: 14rem;
+  height: 14rem;
+  background: rgba(56, 189, 248, 0.24);
+  animation-delay: -7s;
+}
+
+.app-content {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+}
+
+@keyframes drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(2rem, -1.25rem, 0) scale(1.08);
+  }
+}

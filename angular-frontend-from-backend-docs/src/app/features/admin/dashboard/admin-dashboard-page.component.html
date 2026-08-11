@@ -1,0 +1,69 @@
+<div class="page-shell">
+  <div class="hero-card card border-0 overflow-hidden">
+    <div class="card-body p-4 p-lg-5">
+      <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-start gap-3">
+        <div>
+          <span class="status-pill">
+            <i class="bi bi-broadcast"></i>
+            Operational overview
+          </span>
+          <h1 class="h2 fw-semibold mt-3 mb-2">Operations dashboard</h1>
+          <p class="text-muted mb-0">A clearer view of the backend health and the summary payload returned by the admin analytics contract.</p>
+        </div>
+        <div class="metric-card p-3 min-w-100">
+          <div class="small text-muted">Current health</div>
+          <div class="fw-semibold mt-1">{{ healthStatus() }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+              <h2 class="h4 mb-1">Analytics snapshot</h2>
+              <p class="text-muted mb-0">Summary data surfaced from the documented admin endpoint.</p>
+            </div>
+            <span class="status-pill">Connected</span>
+          </div>
+          <div *ngIf="loading()" class="text-center py-4">
+            <div class="spinner-border text-primary"></div>
+            <p class="text-muted mt-3">Loading dashboard summary…</p>
+          </div>
+          <div *ngIf="!loading() && summaryEntries().length > 0" class="row g-3">
+            <div class="col-md-6" *ngFor="let entry of summaryEntries()">
+              <div class="metric-card p-3 h-100">
+                <div class="text-muted small text-uppercase">{{ entry[0] }}</div>
+                <div class="fw-semibold mt-2">{{ entry[1] }}</div>
+              </div>
+            </div>
+          </div>
+          <div *ngIf="!loading() && summaryEntries().length === 0" class="alert alert-light mb-0">
+            No analytics data was returned from the backend yet.
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+          <h2 class="h5">Live system status</h2>
+          <p class="text-muted">The admin shell connects to the documented health endpoints and surfaces the backend state.</p>
+          <div class="d-grid gap-2">
+            <div class="metric-card p-3">
+              <div class="small text-muted">Health endpoint</div>
+              <div class="fw-semibold">{{ healthStatus() }}</div>
+            </div>
+            <div class="metric-card p-3">
+              <div class="small text-muted">Request state</div>
+              <div class="fw-semibold">{{ loading() ? 'Loading' : 'Ready' }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
